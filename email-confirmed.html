@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email confirmed · SumIt</title><meta name="description" content="Your SumIt email is confirmed">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#1b1f24;--muted:#5b6470;--line:#e3e6ea;--accent:#1f7a6d;--soft:#eef5f3}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1316;--card:#161b1f;--text:#e6e9ec;--muted:#9aa4ad;--line:#262e34;--accent:#6cc0b2;--soft:#1a2427}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+.bar{max-width:820px;margin:0 auto;padding:14px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.02em;color:var(--text);text-decoration:none;margin-right:auto}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:14px}nav a.on{color:var(--accent);font-weight:600}
+main{max-width:820px;margin:24px auto;padding:0 16px}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px clamp(18px,4vw,40px)}
+h1{font-size:clamp(26px,5vw,34px);letter-spacing:-.02em;line-height:1.2;margin:0 0 12px}
+h2{font-size:20px;margin:32px 0 8px;letter-spacing:-.01em}
+a{color:var(--accent)}code{background:var(--soft);padding:1px 5px;border-radius:5px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:var(--soft)}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+li{margin:4px 0}
+footer{max-width:820px;margin:0 auto 40px;padding:0 16px;color:var(--muted);font-size:13px}
+.cards{display:grid;gap:12px;margin-top:18px}.cards a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text);background:var(--soft)}
+.cards a b{display:block;color:var(--accent)}
+</style>
+<style>.msg{padding:12px 14px;border-radius:12px;background:var(--soft)}.err{color:#c0392b}</style>
+</head><body>
+<header><div class="bar"><a class="brand" href="index.html">SumIt</a><nav><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="delete-account.html">Delete account</a></nav></div></header>
+<main><article>
+<h1 id="title">Your email is confirmed</h1>
+<p id="status" class="msg">Go back to SumIt, tap <strong>Sign in → Continue with email</strong>, and sign in with your email and password.</p>
+</article></main>
+<footer>SumIt · made by Noam Amar, individual developer · <a href="mailto:noamiko613@gmail.com">noamiko613@gmail.com</a></footer>
+<script>
+(function () {
+  // The confirmation link hands us a session we don't need; never keep tokens in the address bar.
+  var hash = new URLSearchParams(location.hash.slice(1));
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  if (hash.get('error')) {
+    document.getElementById('title').textContent = 'This link didn\'t work';
+    var s = document.getElementById('status');
+    s.className = 'msg err';
+    s.textContent = hash.get('error_code') === 'otp_expired'
+      ? 'The confirmation link has expired or was already used. If you can sign in, you\'re all set. Otherwise create the account again in the app to get a fresh link.'
+      : 'Confirmation failed: ' + (hash.get('error_description') || hash.get('error'));
+  }
+})();
+</script>
+</body></html>
